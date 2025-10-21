@@ -7,7 +7,6 @@ import {
   CardContent,
   CardMedia,
   Container,
-  Grid,
   IconButton,
   InputBase,
   Paper,
@@ -172,34 +171,33 @@ const HomePage = () => {
         <Typography variant="h4" component="h2" gutterBottom sx={{ mb: 4, textAlign: 'center', fontWeight: 600 }}>
           Shop by Category
         </Typography>
-        <Grid container spacing={3}>
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: '1fr 1fr 1fr 1fr' }, gap: 3 }}>
           {categories.map((category) => (
-            <Grid item xs={12} sm={6} md={3} key={category.name}>
-              <Card
-                sx={{
-                  textAlign: 'center',
-                  py: 4,
-                  cursor: 'pointer',
-                  transition: 'transform 0.3s',
-                  '&:hover': {
-                    transform: 'translateY(-8px)',
-                    boxShadow: 4,
-                  },
-                  backgroundColor: category.color,
-                  border: 'none',
-                }}
-                elevation={1}
-              >
-                <Box sx={{ fontSize: 48, color: 'primary.main', mb: 2 }}>
-                  {category.icon}
-                </Box>
-                <Typography variant="h6" component="div">
-                  {category.name}
-                </Typography>
-              </Card>
-            </Grid>
+            <Card
+              key={category.name}
+              sx={{
+                textAlign: 'center',
+                py: 4,
+                cursor: 'pointer',
+                transition: 'transform 0.3s',
+                '&:hover': {
+                  transform: 'translateY(-8px)',
+                  boxShadow: 4,
+                },
+                backgroundColor: category.color,
+                border: 'none',
+              }}
+              elevation={1}
+            >
+              <Box sx={{ fontSize: 48, color: 'primary.main', mb: 2 }}>
+                {category.icon}
+              </Box>
+              <Typography variant="h6" component="div">
+                {category.name}
+              </Typography>
+            </Card>
           ))}
-        </Grid>
+        </Box>
       </Container>
 
       {/* Featured Products Section */}
@@ -208,121 +206,114 @@ const HomePage = () => {
           <Typography variant="h4" component="h2" gutterBottom sx={{ mb: 4, textAlign: 'center', fontWeight: 600 }}>
             Featured Products
           </Typography>
-          <Grid container spacing={3}>
+          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: '1fr 1fr 1fr' }, gap: 3 }}>
             {featuredProducts.map((product) => (
-              <Grid item xs={12} sm={6} md={4} key={product.id}>
-                <Card
-                  sx={{
-                    height: '100%',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    transition: 'transform 0.3s, box-shadow 0.3s',
-                    '&:hover': {
-                      transform: 'translateY(-8px)',
-                      boxShadow: 6,
-                    },
-                  }}
-                >
-                  <Box sx={{ position: 'relative' }}>
-                    <CardMedia
-                      component="img"
-                      height="250"
-                      image={product.image}
-                      alt={product.name}
-                      sx={{ objectFit: 'cover' }}
-                    />
-                    <IconButton
-                      sx={{
-                        position: 'absolute',
-                        top: 8,
-                        right: 8,
-                        backgroundColor: 'white',
-                        '&:hover': { backgroundColor: 'white', color: 'primary.main' },
-                      }}
-                    >
-                      <FavoriteBorder />
-                    </IconButton>
-                    <Chip
-                      label={product.category}
-                      size="small"
-                      sx={{
-                        position: 'absolute',
-                        top: 8,
-                        left: 8,
-                        backgroundColor: 'white',
-                      }}
-                    />
-                  </Box>
-                  <CardContent sx={{ flexGrow: 1 }}>
-                    <Typography gutterBottom variant="h6" component="div">
-                      {product.name}
+              <Card
+                key={product.id}
+                sx={{
+                  height: '100%',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  transition: 'transform 0.3s, box-shadow 0.3s',
+                  '&:hover': {
+                    transform: 'translateY(-8px)',
+                    boxShadow: 6,
+                  },
+                }}
+              >
+                <Box sx={{ position: 'relative' }}>
+                  <CardMedia
+                    component="img"
+                    height="250"
+                    image={product.image}
+                    alt={product.name}
+                    sx={{ objectFit: 'cover' }}
+                  />
+                  <IconButton
+                    sx={{
+                      position: 'absolute',
+                      top: 8,
+                      right: 8,
+                      backgroundColor: 'white',
+                      '&:hover': { backgroundColor: 'white', color: 'primary.main' },
+                    }}
+                  >
+                    <FavoriteBorder />
+                  </IconButton>
+                  <Chip
+                    label={product.category}
+                    size="small"
+                    sx={{
+                      position: 'absolute',
+                      top: 8,
+                      left: 8,
+                      backgroundColor: 'white',
+                    }}
+                  />
+                </Box>
+                <CardContent sx={{ flexGrow: 1 }}>
+                  <Typography gutterBottom variant="h6" component="div">
+                    {product.name}
+                  </Typography>
+                  <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
+                    <Star sx={{ color: '#ffa726', fontSize: 18, mr: 0.5 }} />
+                    <Typography variant="body2" color="text.secondary">
+                      {product.rating} (128 reviews)
                     </Typography>
-                    <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
-                      <Star sx={{ color: '#ffa726', fontSize: 18, mr: 0.5 }} />
-                      <Typography variant="body2" color="text.secondary">
-                        {product.rating} (128 reviews)
-                      </Typography>
-                    </Box>
-                    <Typography variant="h6" color="primary.main" sx={{ fontWeight: 700 }}>
-                      ${product.price}
-                    </Typography>
-                  </CardContent>
-                  <Box sx={{ p: 2, pt: 0 }}>
-                    <Button variant="contained" fullWidth>
-                      Add to Cart
-                    </Button>
                   </Box>
-                </Card>
-              </Grid>
+                  <Typography variant="h6" color="primary.main" sx={{ fontWeight: 700 }}>
+                    ${product.price}
+                  </Typography>
+                </CardContent>
+                <Box sx={{ p: 2, pt: 0 }}>
+                  <Button variant="contained" fullWidth>
+                    Add to Cart
+                  </Button>
+                </Box>
+              </Card>
             ))}
-          </Grid>
+          </Box>
         </Container>
       </Box>
 
       {/* Benefits Section */}
       <Container maxWidth="lg" sx={{ py: 6 }}>
-        <Grid container spacing={4}>
-          <Grid item xs={12} md={4}>
-            <Box sx={{ textAlign: 'center' }}>
-              <LocalFlorist sx={{ fontSize: 48, color: 'primary.main', mb: 2 }} />
-              <Typography variant="h6" gutterBottom>
-                Natural Ingredients
-              </Typography>
-              <Typography color="text.secondary">
-                100% organic and cruelty-free products
-              </Typography>
-            </Box>
-          </Grid>
-          <Grid item xs={12} md={4}>
-            <Box sx={{ textAlign: 'center' }}>
-              <Star sx={{ fontSize: 48, color: 'primary.main', mb: 2 }} />
-              <Typography variant="h6" gutterBottom>
-                Premium Quality
-              </Typography>
-              <Typography color="text.secondary">
-                Carefully curated luxury beauty products
-              </Typography>
-            </Box>
-          </Grid>
-          <Grid item xs={12} md={4}>
-            <Box sx={{ textAlign: 'center' }}>
-              <Spa sx={{ fontSize: 48, color: 'primary.main', mb: 2 }} />
-              <Typography variant="h6" gutterBottom>
-                Expert Care
-              </Typography>
-              <Typography color="text.secondary">
-                Professional beauty advice and support
-              </Typography>
-            </Box>
-          </Grid>
-        </Grid>
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr 1fr' }, gap: 4 }}>
+          <Box sx={{ textAlign: 'center' }}>
+            <LocalFlorist sx={{ fontSize: 48, color: 'primary.main', mb: 2 }} />
+            <Typography variant="h6" gutterBottom>
+              Natural Ingredients
+            </Typography>
+            <Typography color="text.secondary">
+              100% organic and cruelty-free products
+            </Typography>
+          </Box>
+          <Box sx={{ textAlign: 'center' }}>
+            <Star sx={{ fontSize: 48, color: 'primary.main', mb: 2 }} />
+            <Typography variant="h6" gutterBottom>
+              Premium Quality
+            </Typography>
+            <Typography color="text.secondary">
+              Carefully curated luxury beauty products
+            </Typography>
+          </Box>
+          <Box sx={{ textAlign: 'center' }}>
+            <Spa sx={{ fontSize: 48, color: 'primary.main', mb: 2 }} />
+            <Typography variant="h6" gutterBottom>
+              Expert Care
+            </Typography>
+            <Typography color="text.secondary">
+              Professional beauty advice and support
+            </Typography>
+          </Box>
+        </Box>
       </Container>
 
       {/* Footer */}
       <Box sx={{ backgroundColor: 'primary.dark', color: 'white', py: 4, mt: 6 }}>
         <Container maxWidth="lg">
-          <Grid container spacing={4}>
-            <Grid item xs={12} md={4}>
+          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr 1fr' }, gap: 4 }}>
+            <Box>
               <Typography variant="h6" gutterBottom sx={{ display: 'flex', alignItems: 'center' }}>
                 <Spa sx={{ mr: 1 }} />
                 BeautyBloom
@@ -330,8 +321,8 @@ const HomePage = () => {
               <Typography variant="body2">
                 Your destination for premium beauty and skincare products.
               </Typography>
-            </Grid>
-            <Grid item xs={12} md={4}>
+            </Box>
+            <Box>
               <Typography variant="h6" gutterBottom>
                 Quick Links
               </Typography>
@@ -339,16 +330,16 @@ const HomePage = () => {
               <Typography variant="body2" sx={{ mb: 1 }}>Shop</Typography>
               <Typography variant="body2" sx={{ mb: 1 }}>Contact</Typography>
               <Typography variant="body2">Privacy Policy</Typography>
-            </Grid>
-            <Grid item xs={12} md={4}>
+            </Box>
+            <Box>
               <Typography variant="h6" gutterBottom>
                 Contact Us
               </Typography>
               <Typography variant="body2" sx={{ mb: 1 }}>Email: info@beautybloom.com</Typography>
               <Typography variant="body2" sx={{ mb: 1 }}>Phone: (555) 123-4567</Typography>
               <Typography variant="body2">Mon-Fri: 9AM - 6PM</Typography>
-            </Grid>
-          </Grid>
+            </Box>
+          </Box>
           <Typography variant="body2" sx={{ mt: 4, textAlign: 'center', opacity: 0.8 }}>
             © 2025 BeautyBloom. All rights reserved.
           </Typography>
